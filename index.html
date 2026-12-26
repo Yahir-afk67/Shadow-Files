@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shadow Files</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #17052f, #54218a, #211044);
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+}
+
+h1 {
+    font-size: 55px;
+    letter-spacing: 8px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #d5b9f5;
+    margin-bottom: 40px;
+}
+
+button {
+    background: #a66bff;
+    color: white;
+    border: none;
+    padding: 17px 35px;
+    font-size: 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+button:hover {
+    background: #bd91ff;
+}
+
+#fileInput {
+    display: none;
+}
+
+#fileName {
+    margin-top: 20px;
+    color: #e0caff;
+    overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>OPEN FILE</h1>
+    <p class="subtitle">SHADOW FILES</p>
+
+    <button onclick="document.getElementById('fileInput').click()">
+        Select File
+    </button>
+
+    <input type="file" id="fileInput">
+
+    <br>
+
+    <button onclick="openNewTab()">
+        New Tab
+    </button>
+
+    <p id="fileName">No file selected</p>
+
+</div>
+
+<script>
+let selectedFile = null;
+
+document.getElementById("fileInput").addEventListener("change", function() {
+    selectedFile = this.files[0];
+
+    document.getElementById("fileName").textContent =
+        selectedFile ? selectedFile.name : "No file selected";
+});
+
+function openNewTab() {
+    if (!selectedFile) {
+        alert("Please select a file first.");
+        return;
+    }
+
+    const fileURL = URL.createObjectURL(selectedFile);
+    window.open(fileURL, "_blank");
+}
+</script>
+
+</body>
+</html>
